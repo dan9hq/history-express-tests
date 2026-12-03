@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>История применения диагностических экспресс-тестов в практике врача-педиатра</title>
+<style>
+:root{--bg:#eaf5ff;--bg2:#cfe9fd;--card:rgba(255,255,255,.78);--sol:#fff;--ink:#0c2a43;--mute:#4a6a85;--acc:#0f8fe6;--acc2:#0a5fa8;--grad:linear-gradient(135deg,#27b3ff,#0f6fe0);--line:rgba(15,143,230,.18);--ok:#12a37a;--no:#e0584c;--sh:0 10px 30px rgba(12,70,130,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071a2b;--bg2:#0d3558;--card:rgba(14,40,64,.78);--sol:#12324f;--ink:#e9f5ff;--mute:#9fbdd6;--acc:#4db6ff;--acc2:#8fd0fb;--line:rgba(77,182,255,.22);--sh:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,var(--bg2),transparent 60%),radial-gradient(700px 500px at -10% 30%,var(--bg2),transparent 60%),var(--bg);background-attachment:fixed}
+.wrap{max-width:820px;margin:0 auto;padding:18px 16px 56px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px 24px 0;color:#fff;background:var(--grad);box-shadow:var(--sh)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23fff'%3E%3Cpath d='M18 6h7v11h11v7H25v11h-7V24H7v-7h11z'/%3E%3Cpath d='M86 70h5v8h8v5h-8v8h-5v-8h-8v-5h8z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero>*{position:relative}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.22);padding:6px 12px;border-radius:999px}
+.hero h1{margin:14px 0 0;font-size:clamp(22px,5.2vw,34px);line-height:1.2;letter-spacing:-.01em}
+.ecg{display:block;width:100%;height:70px;margin-top:10px}
+.ecg path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sec{margin-top:18px}
+.lbl{margin:0 0 10px 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc2)}
+.tasks{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.tasks label{all:unset;box-sizing:border-box;width:100%;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);cursor:pointer;transition:transform .18s,border-color .18s}
+.tasks label:hover,.tasks label:focus-visible{transform:translateY(-2px);border-color:var(--acc)}
+.num{flex:none;width:32px;height:32px;border-radius:10px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.tasks .arr{margin-left:auto;color:var(--acc);font-size:20px;line-height:1.3}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:20px -4px 14px;scrollbar-width:none;scroll-snap-type:x proximity}
+.nav::-webkit-scrollbar{display:none}
+.nav label{flex:none;scroll-snap-align:start;font:inherit;font-size:14px;font-weight:600;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:.18s}
+#r-def:checked ~ .nav label[for=r-def],#r-hist:checked ~ .nav label[for=r-hist],#r-q:checked ~ .nav label[for=r-q],#r-now:checked ~ .nav label[for=r-now],#r-lit:checked ~ .nav label[for=r-lit],#r-rec:checked ~ .nav label[for=r-rec]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(15,111,224,.35)}
+.cta{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;padding:15px 20px;border-radius:18px;background:var(--card);color:var(--acc2);border:2px solid var(--acc);font-weight:800;font-size:16px;cursor:pointer;box-shadow:var(--sh);transition:transform .18s,background .18s,color .18s}
+.cta:hover,.cta:focus-visible{transform:translateY(-2px)}
+#r-rec:checked ~ .cta{background:var(--grad);color:#fff;border-color:transparent}
+.back{all:unset;cursor:pointer;font-weight:700;font-size:14px;color:var(--acc2);padding:4px 2px}
+.panel{display:none;gap:12px}
+#r-def:checked ~ main #p-def,#r-hist:checked ~ main #p-hist,#r-q:checked ~ main #p-q,#r-now:checked ~ main #p-now,#r-lit:checked ~ main #p-lit,#r-rec:checked ~ main #p-rec{display:grid;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--sh);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.c p{margin:0}
+.c h3{margin:0 0 8px;font-size:17px}
+.big{font-size:18px;background:var(--grad);color:#fff;border:none}
+.chip{display:inline-block;margin-bottom:8px;font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--acc2);background:var(--line);padding:4px 10px;border-radius:999px}
+.big .chip{color:#fff;background:rgba(255,255,255,.22)}
+.two{display:grid;gap:12px}
+@media (min-width:640px){.two{grid-template-columns:1fr 1fr}}
+.pro,.con{border-top:4px solid var(--ok)}.con{border-top-color:var(--no)}
+.pro h3{color:var(--ok)}.con h3{color:var(--no)}
+.c ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.c li{position:relative;padding-left:26px}
+.pro li::before,.con li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--ok)}
+.con li::before{background:var(--no)}
+.note{border-left:5px solid var(--acc)}
+.tl{display:grid;gap:12px;position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(var(--acc),transparent)}
+.tl .c{position:relative}
+.tl .c::before{content:"";position:absolute;left:-23px;top:20px;width:15px;height:15px;border-radius:50%;background:var(--sol);border:4px solid var(--acc)}
+.rv>.rvb{display:block;text-align:center;width:100%;font:inherit;font-weight:700;color:var(--acc2);background:var(--card);border:1px dashed var(--acc);border-radius:16px;padding:13px;cursor:pointer}
+.rv>.rvb::after{content:" ▾"}
+.rvc:checked~.rvb::after{content:" ▴"}
+.more{display:none;gap:12px;margin-top:12px}
+.rvc:checked~.more{display:grid;animation:in .35s ease}
+.q{display:flex;gap:14px;align-items:flex-start}
+.lit .c{font-size:14.5px}
+@media (prefers-reduced-motion:reduce){.ecg path{animation:none;stroke-dashoffset:0}.panel,.more{animation:none!important}}
+.rd,.rvc{position:fixed;top:0;left:0;opacity:0;pointer-events:none;width:1px;height:1px}
+main{min-height:70vh}
+.rvb .b{display:none}.rvc:checked~.rvb .a{display:none}.rvc:checked~.rvb .b{display:inline}
+.nav label{cursor:pointer;white-space:nowrap}
+.rd:focus-visible~.nav label{outline:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <input type="radio" name="tab" id="r-def" class="rd" checked><input type="radio" name="tab" id="r-hist" class="rd"><input type="radio" name="tab" id="r-q" class="rd"><input type="radio" name="tab" id="r-now" class="rd"><input type="radio" name="tab" id="r-lit" class="rd"><input type="radio" name="tab" id="r-rec" class="rd">
+  <header class="hero">
+    <span class="eyebrow">Методические рекомендации по теме</span>
+    <h1>«История применения диагностических экспресс-тестов в практике врача-педиатра»</h1>
+    <svg class="ecg" viewBox="0 0 800 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40H120l8-14 8 24 8-10h60l14-5 14 24 18-48 18 56 18-68 18 72 18-56 18 48 14-24 14 5h60l8-11 8 17 8-6h150l10-5 10 11 10-6H800"/></svg>
+  </header>
+
+  <section class="sec">
+    <p class="lbl">Задачи</p>
+    <ol class="tasks">
+      <li><label for="r-def"><span class="num">1</span><span>Определить понятие и обозначить сферу применения экспресс-тест диагностики в педиатрии.</span><span class="arr">›</span></label></li>
+      <li><label for="r-hist"><span class="num">2</span><span>Рассмотреть историю внедрения экспресс-тестов в практику врача-педиатра.</span><span class="arr">›</span></label></li>
+      <li><label for="r-rec"><span class="num">3</span><span>Изучить интеграцию экспресс-тестирования в современные алгоритмы помощи.</span><span class="arr">›</span></label></li>
+    </ol>
+  </section>
+
+  <nav class="nav" role="tablist" aria-label="Разделы">
+    <label for="r-def">Понятие</label>
+    <label for="r-hist">История</label>
+    <label for="r-q">Вопросы</label>
+    <label for="r-now">Актуальные тесты</label>
+    <label for="r-lit">Литература</label>
+  </nav>
+  <label for="r-rec" class="cta"><span>Клинические рекомендации</span><span aria-hidden="true">›</span></label>
+
+  <main id="out">
+    <div class="panel" id="p-def">
+      <div class="c big"><span class="chip">ОПРЕДЕЛЕНИЕ</span><p>Экспресс-тест — представляет собой диагностический инструмент, позволяющий получить результат в короткие сроки (от нескольких минут до часа).</p></div>
+      <div class="rv"><input type="checkbox" id="x1" class="rvc"><label for="x1" class="rvb"><span class="a">Подробнее</span><span class="b">Скрыть</span></label>
+        <div class="more">
+          <div class="c note"><span class="chip">КАК ЧИТАТЬ РЕЗУЛЬТАТ</span><p>Экспресс-тест — это, как правило, предварительный метод диагностики, поэтому результаты экспресс-тестирования следует рассматривать в контексте общей клинической картины, симптоматики и анамнеза.</p></div>
+          <div class="two">
+            <div class="c pro"><h3>Плюсы экспресс-диагностики</h3><ul>
+              <li>быстрота получения результата,</li>
+              <li>доступность и удобство,</li>
+              <li>небольшая стоимость,</li>
+              <li>минимальные требования к квалификации персонала — процедура проведения экспресс-теста обычно проста и не требует высокой квалификации, что облегчает обучение и применение тестов в различных учреждениях.</li></ul></div>
+            <div class="c con"><h3>Но есть и свои минусы</h3><ul>
+              <li>узкий спектр диагностируемых заболеваний</li>
+              <li>и ограниченная точность.</li></ul></div>
+          </div>
+          <div class="c note"><span class="chip">ВАЖНО ПОМНИТЬ</span><p>Важно помнить, что при подозрении на сложные или смешанные патологии может потребоваться дополнительное лабораторное исследование.</p></div>
+          <div class="c big"><p>Тем не менее, экспресс-тесты помогают снизить нагрузку на здравоохранение и улучшить диагностику и прогноз лечения и выздоровления ребенка.</p></div>
+        </div></div>
+    </div>
+
+    <div class="panel" id="p-hist">
+      <div class="c big"><span class="chip">ЗНАЧЕНИЕ</span><p>Применение лабораторных экспресс-тестов улучшает качество оказания медицинской помощи на всех этапах и уменьшает экономические затраты.</p></div>
+      <div class="rv"><input type="checkbox" id="x2" class="rvc"><label for="x2" class="rvb"><span class="a">Подробнее</span><span class="b">Скрыть</span></label>
+        <div class="more"><div class="tl">
+          <div class="c"><span class="chip">С НАЧАЛА 2000-х</span><p>Пожалуй, одними из первых экспресс-тестов, применяемых в амбулаторной практике врача-педиатра, можно назвать глюкометры для измерения уровня глюкозы в крови, которые с начала 2000-х годов стали применять педиатры.</p></div>
+          <div class="c"><span class="chip">2010</span><p>Активное изучение и внедрение экспресс-тестов для диагностики заболеваний у детей началось еще в начале 2010-х. В 2010 году популярный французский экспресс-тест «Стрептатест» получил официальное регистрационное удостоверение Росздравнадзора в России. И педиатры стали применять эти экспресс-тесты, но их массовое внедрение в повседневную амбулаторную практику в России только начиналось на тот момент.</p></div>
+          <div class="c"><span class="chip">ПОСЛЕ H1N1</span><p>После пандемии гриппа A(H1N1)pdm09 в 2009–2010 годах иммунохроматографические тесты по мазку из носоглотки стали закупаться для детских инфекционных отделений. Однако чувствительность тестов была невысокой, и поэтому отрицательный результат ИХА не мог служить исключением диагноза «грипп».</p></div>
+          <div class="c"><span class="chip">2018</span><p>В 2018 году ученые установили большую эффективность экспресс-тестов в дифференциальной диагностике для выявления антигенов рота- и аденовируса в кале у детей с острой болью в животе на догоспитальном этапе.</p></div>
+          <div class="c"><span class="chip">COVID-19</span><p>Безусловно, большой сдвиг в развитии экспресс-тестирования дала пандемия COVID-19, когда были созданы комбинированные тесты (например, одновременно на грипп и COVID-19).</p></div>
+          <div class="c"><span class="chip">2021</span><p>А для проведения мероприятий по раннему выявлению (диагностике) COVID-19 в образовательных организациях, подведомственных Департаменту образования и науки города Москвы, в 2021 году был использован экспресс-тест на антиген SARS-CoV-2 методом иммунохроматографического анализа.</p></div>
+          <div class="c"><span class="chip">СЕГОДНЯ</span><p>Появились и более узкоспециализированные решения — например, неинвазивные маркеры (вроде фекального кальпротектина) для ранней диагностики некоторых состояний у детей.</p></div>
+        </div></div></div>
+    </div>
+
+    <div class="panel" id="p-rec">
+      <label for="r-def" class="back">‹ Назад</label>
+      <p class="lbl" style="margin:0">Клинические рекомендации</p>
+      <div class="c big"><span class="chip">ОТФ · 2021</span><p>А одним из первых экспресс-тестов в российских клинических рекомендациях (и протоколах для детей) стал экспресс-тест на антигены стрептококка группы А. В клинических рекомендациях Минздрава РФ «Острый тонзиллит и фарингит (острый тонзиллофарингит)» (версии 2021 года) рекомендовано проведение экспресс-диагностики на бета-гемолитический стрептококк группы А (БГСА) с помощью тестов II поколения на основе иммуноферментного анализа или иммунохроматографии (в зависимости от производителя).</p></div>
+      <div class="rv"><input type="checkbox" id="x3" class="rvc"><label for="x3" class="rvb"><span class="a">Подробнее</span><span class="b">Скрыть</span></label>
+        <div class="more"><div class="tl">
+          <div class="c"><span class="chip">НОРОВИРУС · 2024</span><p>В клинических рекомендациях «Норовирусный гастроэнтерит у детей» (утверждены Минздравом РФ в 2024 году) среди методов этиологической диагностики прямо указано: иммунохроматографическое экспресс-исследование кала на норовирус.</p></div>
+          <div class="c"><span class="chip">ОРВИ · 2026</span><p>Согласно клиническим рекомендациям «Острая респираторная вирусная инфекция (ОРВИ)», утвержденным Минздравом РФ в 2026 году, начиная с сентября 2026 г. врачу-педиатру необходимо проводить экспресс-тест на β-гемолитический стрептококк группы А (иммунохроматографическое экспресс-исследование мазка из зева на стрептококки группы А) для подтверждения этиологии проявлений и своевременного начала терапии.</p></div>
+          <div class="c"><span class="chip">ИМП</span><p>Сегодня в практике врача-педиатра нередко используется экспресс-тест на инфекции мочевыводящих путей (ИМП). Используют тест-полоски, которые в моче быстро выявляют маркеры воспаления — лейкоцитарную эстеразу и нитриты.</p></div>
+          <div class="c note"><p>Правда, Минздрав России не выпускал отдельных приказов, которые бы запрещали или прямо предписывали использовать тест-полоски на лейкоцитарную эстеразу и нитриты у детей, тем не менее педиатры находят их применение актуальным.</p></div>
+        </div></div></div>
+    </div>
+
+    <div class="panel" id="p-q">
+      <p class="lbl">Ответьте на вопросы:</p>
+      <div class="c q"><span class="num">1</span><p>Каково назначение экспресс-теста?</p></div>
+      <div class="c q"><span class="num">2</span><p>Когда началось активное внедрение экспресс-тестов в практику врача-педиатра? Есть ли клинические рекомендации для применения экспресс-тестов в амбулаторной практике врача-педиатра?</p></div>
+      <div class="c q"><span class="num">3</span><p>Какие экспресс-тесты сегодня чаще всего используют врачи-педиатры?</p></div>
+    </div>
+
+    <div class="panel" id="p-now">
+      <p class="lbl">Актуальные экспресс-тесты на сегодня:</p>
+      <div class="c"><span class="chip">1 · БГСА</span><h3>На бета-гемолитический стрептококк группы А (Streptococcus pyogenes, БГСА):</h3><p>Экспресс-тесты на бета-гемолитический стрептококк группы А (Streptococcus pyogenes, БГСА) для выявления бактериальной ангины, фарингита и скарлатины у детей можно купить в аптеках и на маркетплейсах в Москве. Популярные наборы в продаже — Стрептатест (обычно упаковка на 2 теста) и СтрептоА-ИМБИАН-ИХА (на 2 теста).</p></div>
+      <div class="c"><span class="chip">2 · НОРОВИРУС</span><p>Иммунохроматографические экспресс-тесты для определения антигенов норовируса (GI и GII) в кале в Москве и по России продаются в специализированных магазинах медтехники и лабораторных реагентов (обычно фасовкой на 20–25 тестов, предназначены для профессиональной диагностики <i>in vitro</i>).</p></div>
+      <div class="c note"><p>Конечно, если нужен единичный анализ для себя или ребенка, проще сдать кал в лабораторию или клинику в Москве (например, на панель острых кишечных инфекций или ПЦР/экспресс-тест на норовирус), а при симптомах гастроэнтерита обратиться к врачу.</p></div>
+    </div>
+
+    <div class="panel lit" id="p-lit">
+      <div class="c q"><span class="num">1</span><p>Пикуза О.И., Файзуллина Р.А., Закирова А.М., Самороднова Е.А. Диагностические экспресс-тесты в амбулаторной практике врача-педиатра. Практическая медицина. 2021. Т. 19, № 5, С. 37-41</p></div>
+      <div class="c q"><span class="num">2</span><p>Романова Е.А., Намазова-Баранова Л.С., Дьяконова Е.Ю., Романов А.Ю., Межидов К.С., Дохшукаева Ж.И., Кротов И.А. Иммунохроматографический экспресс-тест для определения антигенов ротавируса и аденовируса в дифференциальной диагностике острых болей в животе у детей на догоспитальном этапе. Педиатрическая фармакология. 2018; 15 (3): 212–217. doi: 10.15690/pf.v15i3.1900</p></div>
+      <div class="c q"><span class="num">3</span><p>Шайтор В.М., Сафронова А.И., Клиценко О.А., Шайтор Д.И., Беляев А.И., Бручиков К.В. Первый опыт применения стрептотеста на догоспитальном этапе и в отделении скорой медицинской помощи детского стационара // Скорая медицинская помощь. — 2019. — Т. 20, № 4. — С. 58–62. DOI: 10.24884/2072-6716-2019-20-4-58-62</p></div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
